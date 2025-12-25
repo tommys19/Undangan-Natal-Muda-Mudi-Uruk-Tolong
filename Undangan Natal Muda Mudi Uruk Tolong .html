@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>Undangan Natal Premium</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+.qr{
+    width:160px;        /* ukuran QR */
+    max-width:80%;      /* biar aman di HP kecil */
+    height:auto;
+    margin:15px auto;
+    display:block;
+    border-radius:12px;
+    box-shadow:0 0 18px rgba(255,215,0,0.5);
+}
+body{
+    margin:0;
+    font-family:'Segoe UI',Arial,sans-serif;
+    background:radial-gradient(circle at top,#3a0000,#120000);
+    color:#fff;
+    text-align:center;
+    overflow-x:hidden;
+}
+.container{
+    padding:40px 15px;
+    position:relative;
+    z-index:2;
+}
+.card{
+    background:linear-gradient(145deg,rgba(255,215,0,0.15),rgba(255,255,255,0.05));
+    border-radius:20px;
+    padding:35px 25px;
+    max-width:520px;
+    margin:auto;
+    box-shadow:0 0 30px rgba(255,215,0,0.25);
+    border:1px solid rgba(255,215,0,0.3);
+}
+h1{
+    font-size:36px;
+    color:#ffd700;
+    margin-bottom:5px;
+    text-shadow:0 0 10px rgba(255,215,0,0.6);
+}
+h2{
+    font-weight:normal;
+    letter-spacing:2px;
+}
+.divider{
+    width:100px;
+    height:3px;
+    background:linear-gradient(to right,#fff,#ffd700,#fff);
+    margin:15px auto;
+}
+#countdown{
+    margin:15px 0;
+    font-size:18px;
+    color:#ffd700;
+    font-weight:bold;
+}
+.detail{
+    font-size:16px;
+    line-height:1.8;
+    margin-top:20px;
+}
+.highlight{
+    color:#ffd700;
+    font-weight:bold;
+}
+.map-btn{
+    display:inline-block;
+    margin-top:18px;
+    padding:12px 24px;
+    background:linear-gradient(to right,#ffd700,#ffec8b);
+    color:#5a0000;
+    text-decoration:none;
+    font-weight:bold;
+    border-radius:30px;
+    box-shadow:0 0 15px rgba(255,215,0,0.6);
+    transition:0.3s;
+}
+.map-btn:hover{
+    transform:scale(1.05);
+}
+.footer{
+    margin-top:28px;
+    font-size:14px;
+    opacity:0.9;
+}
+
+/* ❄️ SALJU */
+.snow{
+    position:fixed;
+    top:-10px;
+    color:white;
+    font-size:12px;
+    animation:fall linear infinite;
+    z-index:1;
+}
+@keyframes fall{
+    to{
+        transform:translateY(110vh);
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+<div class="card">
+    <h1 class="title gold-shimmer">✝️ UNDANGAN PERAYAAN NATAL </h1>
+    <h1 class="title gold-shimmer">MUDA MUDI URUK TOLONG</h1>
+<p class="subtitle">Damai • Kasih • Pengharapan</p>
+    <div class="divider"></div>
+
+    <div id="countdown"></div>
+
+    <p>
+        “Karena seorang anak telah lahir untuk kita,<br>
+        seorang putra telah diberikan untuk kita.”<br>
+        <b>Yesaya 9:5</b>
+    </p>
+
+    <div class="detail">
+        Dengan penuh sukacita, kami mengundang<br>
+        <span class="highlight">Bapak/Ibu/Saudara/i</span><br><br>
+
+        📅 <b>Kamis, 01 Januari 2026</b><br>
+        ⏰ Pukul 19.00 WIB – Selesai<br><br>
+
+        📍 <b>Tempat</b><br>
+        Uruk Tolong Desa Sion Utara<br>
+
+        <a class="map-btn"
+           href="https://maps.app.goo.gl/GoCd8qjWfL1VFqRv6"
+           target="_blank">
+           📍 Lihat Lokasi
+        </a><br><br>
+
+        Tema Natal:<br>
+        <span class="highlight">
+            “Natal Membawa Damai dan Pengharapan”
+        </span>
+    </div>
+
+    <div class="footer">
+        Atas kehadiran Bapak/Ibu/Saudara/i<br>
+        kami ucapkan terima kasih.<br><br>
+        Tuhan Yesus memberkati ✨
+    </div>
+</div>
+</div>
+
+<!-- HITUNG MUNDUR -->
+<script>
+const natal = new Date("Januari 01, 2026 19:00:00").getTime();
+setInterval(()=>{
+    const now=new Date().getTime();
+    const d=natal-now;
+    if(d<0){
+        countdown.innerHTML="🎉 Selamat Hari Natal 🎄";
+        return;
+    }
+    const h=Math.floor(d/(1000*60*60*24));
+    const j=Math.floor((d%(1000*60*60*24))/(1000*60*60));
+    const m=Math.floor((d%(1000*60*60))/(1000*60));
+    const s=Math.floor((d%(1000*60))/1000);
+    countdown.innerHTML=`⏳ Natal dalam: ${h} Hari ${j} Jam ${m} Menit ${s} Detik`;
+},1000);
+</script>
+
+<!-- ❄️ SCRIPT SALJU -->
+<script>
+for(let i=0;i<50;i++){
+    let snow=document.createElement("div");
+    snow.innerHTML="❄";
+    snow.className="snow";
+    snow.style.left=Math.random()*100+"vw";
+    snow.style.animationDuration=(5+Math.random()*5)+"s";
+    snow.style.opacity=Math.random();
+    snow.style.fontSize=(10+Math.random()*10)+"px";
+    document.body.appendChild(snow);
+}
+</script>
+
+</body>
+</html>
+<br>
+<hr style="border:0;border-top:1px solid rgba(255,215,0,0.4);margin:25px 0;">
+
+<div class="donasi">
+    <h3>🙏 Donasi Natal</h3>
+    <p>
+        Bagi Bapak/Ibu/Saudara/i yang rindu mendukung pelayanan,
+        dapat menyalurkan donasi melalui:
+    </p>
+
+    <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjh5rRBy9ILawMcc9Gv_UwId8mCNPNbSoRsSSU9OP7Z13uresV7SS89ub9Ysmewn4x7oTo640oOohLXGe5mSsQYFUuu2SWtscTdW8yi47Lv_DDj3czSQwyB_IpAamw-zw_qf0TAq2pS5cQc0hT_08u_2mRxsz-_ySHZynE707Sju-1loerYICmIaSKwVYls/s1240/1000359264.jpg" alt="QR Donasi" class="qr">
+
+    <p class="rek">
+        <b>Transfer Rekening:</b><br>
+        Bank BRI<br>
+        No. Rek: <b>1234 01 000000 567</b><br>
+        a.n <b>MUDA MUDI URUK TOLONG</b>
+    </p>
+</div>
